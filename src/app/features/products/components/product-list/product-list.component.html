@@ -1,0 +1,17 @@
+<div class="container">
+    <div class="filters">
+        <mat-chip-listbox aria-label="Category">
+            <mat-chip-option (click)="changeCategory('all')" [selected]=" this.categorieActive === 'all'">All</mat-chip-option>
+            <mat-chip-option *ngFor="let categorie of categories$ | async"
+                (click)="changeCategory(categorie)" [value]="categorie"
+                [selected]=" this.categorieActive === categorie">
+                {{ categorie }}
+            </mat-chip-option>
+        </mat-chip-listbox>
+    </div>
+    <div class="align-card">
+        <ng-container *ngFor="let product of products$ | async">
+            <app-product-card [product]="product"></app-product-card>
+        </ng-container>
+    </div>
+</div>

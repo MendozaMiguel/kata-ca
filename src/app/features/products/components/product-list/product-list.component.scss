@@ -1,0 +1,21 @@
+.container {
+    .filters{
+        padding: 2rem 2rem 0rem;
+    }
+
+    .align-card {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem;
+        app-product-card {
+            width: calc(100% - 2rem);
+            padding: 1rem;
+            @media (min-width: 768px) {
+                width: calc((100% / 3) - 2rem);
+            }
+        }
+    }
+}
+
+
+

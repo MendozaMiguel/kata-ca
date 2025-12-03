@@ -1,0 +1,25 @@
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>{{ product.productName }}</mat-card-title>
+        <mat-card-subtitle>{{ product.category }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+        <p class="price">
+            Prix: {{ priceTtc.toFixed(2) }} €
+        </p>
+    </mat-card-content>
+    <mat-card-actions class="fix-actions">
+        <mat-form-field *ngIf="product.quantity > 0 ; else noStock" appearance="outline" class="quantity">
+            <mat-label>Qte</mat-label>
+            <input matInput type="number" min="1" [max]="product.quantity" [(ngModel)]="quantity">
+        </mat-form-field>
+        <ng-template #noStock>
+            <p style="padding-right: 1rem;">Non disponible</p>
+        </ng-template>
+        <button mat-raised-button color="primary"
+            (click)="addToCart(product, quantity)" [disabled]="product.quantity < 1">
+            Ajouter
+        </button>
+    </mat-card-actions>
+</mat-card>
+

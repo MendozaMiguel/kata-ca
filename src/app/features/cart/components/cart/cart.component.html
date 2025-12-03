@@ -1,0 +1,34 @@
+<div class="cart">
+    <div>
+        <button mat-raised-button (click)="goToHome()">
+            Accueil
+        </button>
+    </div>
+    <br>
+    <!-- <ng-container *ngIf="(products$ | async) as products"> -->
+        <ng-container *ngIf="products.length > 0; else emptyCart">
+            <ng-container *ngFor="let item of products">
+                <div class="product-details">
+                    <span class="product-name">{{item.product.productName}}</span>
+                    <span>Qte : {{item.quantity}}</span>
+                    <span>Taxes : {{item.tax}} €</span>
+                    <span>Prix unitaire HT : {{item.product.price}} €</span>
+                    <span>Prix unitaire TTC : {{item.priceTtc}} €</span>
+                    <button mat-icon-button color="warn" (click)="removeItem(item.product)">
+                        <mat-icon>remove_circle_outline</mat-icon>
+                    </button>
+                </div>
+            </ng-container>
+            <div class="cart-total">
+                <span>TOTAL taxes : {{totalTax}} €</span>
+            </div>
+            <div class="cart-total">
+                <span>TOTAL TTC : {{priceTotalTtc}} €</span>
+            </div>
+        </ng-container>
+    <!-- </ng-container> -->
+
+    <ng-template #emptyCart>
+        <p>panier vide</p>
+    </ng-template>
+</div>

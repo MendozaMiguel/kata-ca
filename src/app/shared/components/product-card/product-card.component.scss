@@ -1,0 +1,13 @@
+.price{
+    font-weight: bold;
+}
+
+.fix-actions{
+    display: flex;
+    align-items: baseline;
+    .quantity{
+        margin-top: 10px;
+        margin-right: 10px;
+        width: 20%;
+    }
+}

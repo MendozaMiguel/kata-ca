@@ -1,0 +1,12 @@
+<header>
+    <mat-toolbar color="primary" class="nav">
+        <a routerLink="/" class="title">Kata Panier</a>
+        <button mat-button (click)="goToCart()">
+            <mat-icon [matBadge]="counterProduct < 99 ? counterProduct : '99+'" matBadgeColor="accent">shopping_cart</mat-icon>
+        </button>
+    </mat-toolbar>
+</header>
+<main>
+    <app-product-list></app-product-list>
+</main>
+<footer></footer>

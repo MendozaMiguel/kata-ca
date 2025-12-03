@@ -1,1 +1,85 @@
-/* You can add global styles to this file, and also import other style files */
+
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$ca-primary: (
+  50: #e0f2f2,
+  100: #b3dfdf,
+  200: #80cbcb,
+  300: #4db7b6,
+  400: #26a7a6,
+  500: #009896,
+  600: #00908e,
+  700: #008683,
+  800: #007c79,
+  900: #006b67,
+  A100: #a7fffc,
+  A200: #74fffa,
+  A400: #41fff7,
+  A700: #27fff6,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #000000,
+    400: #ffffff,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
+  )
+);
+
+$ca-accent: (
+  50: #fde4e5,
+  100: #fabcbe,
+  200: #f69093,
+  300: #f26468,
+  400: #ef4248,
+  500: #ed2128,
+  600: #eb1d24,
+  700: #e8181e,
+  800: #e51419,
+  900: #e00c10,
+  A100: #ffffff,
+  A200: #ffd7d8,
+  A400: #ffa4a6,
+  A700: #ff8b8d,
+  contrast: (
+    50: #000000,
+    100: #000000,
+    200: #000000,
+    300: #000000,
+    400: #ffffff,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #000000,
+    A200: #000000,
+    A400: #000000,
+    A700: #000000,
+  )
+);
+
+$shopping-cart-app-primary: mat.define-palette($ca-primary);
+$shopping-cart-app-accent: mat.define-palette($ca-accent, A200, A100, A400);
+
+$shopping-cart-app-theme: mat.define-light-theme((
+  color: (
+    primary: $shopping-cart-app-primary,
+    accent: $shopping-cart-app-accent,
+  )
+));
+
+@include mat.all-component-themes($shopping-cart-app-theme);
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
